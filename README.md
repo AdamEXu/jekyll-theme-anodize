@@ -146,9 +146,13 @@ Colors, type stacks, and metrics are all declared there and nowhere else.
 
 ## Local preview
 
+The demo site's own settings live in `_config.demo.yml`, not `_config.yml` —
+Jekyll loads a theme's `_config.yml` into every site that consumes it, so
+anything demo-specific there would leak downstream.
+
 ```bash
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll serve --config _config.yml,_config.demo.yml
 ```
 
 ## License
