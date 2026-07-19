@@ -1,0 +1,42 @@
+{%- comment -%}
+Previous / next chapter, derived from the same ordered model as the sidebar.
+{%- endcomment -%}
+
+{%- include chapters.html -%}
+
+{%- assign prev_doc = nil -%}
+{%- assign next_doc = nil -%}
+{%- for doc in an_chapters -%}
+  {%- if doc.url == page.url -%}
+    {%- assign i = forloop.index0 -%}
+    {%- if i > 0 -%}
+      {%- assign p = i | minus: 1 -%}
+      {%- assign prev_doc = an_chapters[p] -%}
+    {%- endif -%}
+    {%- unless forloop.last -%}
+      {%- assign n = i | plus: 1 -%}
+      {%- assign next_doc = an_chapters[n] -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if prev_doc or next_doc %}
+<nav class="an-pager" aria-label="Chapter">
+  <div class="an-pager__slot an-pager__slot--prev">
+    {%- if prev_doc %}
+    <span class="an-pager__label">Previous</span>
+    <a class="an-pager__link" href="{{ prev_doc.url | relative_url }}">
+      <span aria-hidden="true">&larr;</span> {{ prev_doc.title }}
+    </a>
+    {%- endif %}
+  </div>
+  <div class="an-pager__slot an-pager__slot--next">
+    {%- if next_doc %}
+    <span class="an-pager__label">Next up</span>
+    <a class="an-pager__link an-pager__link--next" href="{{ next_doc.url | relative_url }}">
+      {{ next_doc.title }} <span aria-hidden="true">&rarr;</span>
+    </a>
+    {%- endif %}
+  </div>
+</nav>
+{%- endif -%}

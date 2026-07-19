@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<article class="an-doc">
+  <header class="an-doc__head">
+    <div class="an-doc__titles">
+      <h1 class="an-doc__title">{{ page.title }}</h1>
+      {%- if page.subtitle %}
+      <p class="an-doc__sub">{{ page.subtitle }}</p>
+      {%- endif %}
+    </div>
+    {%- unless page.read_time == false %}
+    {%- assign words = content | number_of_words -%}
+    {%- assign mins = words | divided_by: 220 | plus: 1 -%}
+    <span class="an-doc__meta">~{{ mins }} min read</span>
+    {%- endunless %}
+  </header>
+
+  <div class="an-prose">
+    {{ content }}
+  </div>
+
+  {%- if page.next_teaser %}
+  <div class="an-next">
+    <span class="an-eyebrow">Next</span>
+    <p>{{ page.next_teaser }}</p>
+  </div>
+  {%- endif %}
+
+  {%- include pager.html -%}
+</article>

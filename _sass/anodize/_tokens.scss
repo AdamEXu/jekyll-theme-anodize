@@ -1,0 +1,75 @@
+// Anodize — design tokens
+// Palette and type scale lifted from the reference docs surface:
+// one near-black canvas, one bright green accent, three type voices.
+
+:root {
+  // Surfaces
+  --an-bg:          #101210;   // app canvas
+  --an-bg-canvas:   #0f0f0f;
+  --an-bg-sidebar:  #101210;
+  --an-bg-header:   #0f0f0f;
+  --an-bg-elev:     #161916;   // cards, callouts
+  --an-bg-elev-2:   #1a1a1a;   // hover surfaces
+  --an-bg-elev-3:   #242424;
+  --an-bg-code:     #0d1b18;   // code blocks
+  --an-bg-rail:     #1d211d;   // active sidebar item
+  --an-chip:        #ffffff0f;
+  --an-chip-edge:   #ffffff24;
+
+  // Lines
+  --an-line:        #2a2a2a;   // hairline
+  --an-line-soft:   #ffffff0f;
+
+  // Type
+  --an-head:        #e5e5e5;
+  --an-text:        #e5e5e5;
+  --an-body:        #d4d4d8;
+  --an-dim:         #a3a3a3;
+  --an-mute:        #7d827d;
+  --an-faint:       #71717a;
+  --an-code-fg:     #e4e4e7;
+
+  // Accent
+  --an-accent:      #4ade80;
+  --an-accent-hi:   #86efac;
+  --an-accent-ink:  #101210;          // text on accent fills
+  --an-accent-bg:   #0d1a13;          // accent-tinted panel
+  --an-accent-bg-2: #10241a;
+  --an-accent-wash: #4ade801a;
+  --an-accent-edge: #4ade8073;
+
+  // Syntax (One Dark, as used by the reference)
+  --an-tok-comment:  #5c6370;
+  --an-tok-keyword:  #c678dd;
+  --an-tok-string:   #98c379;
+  --an-tok-number:   #d19a66;
+  --an-tok-call:     #e5c07b;
+  --an-tok-variable: #e06c75;
+  --an-tok-operator: #56b6c2;
+  --an-tok-plain:    #abb2bf;
+
+  // Type stacks
+  --an-display:  "Fraunces", "Iowan Old Style", Charter, Georgia, serif;
+  --an-wordmark: "Instrument Serif", "Fraunces", Georgia, serif;
+  --an-body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  Roboto, Helvetica, Arial, sans-serif;
+  --an-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
+             Menlo, Consolas, monospace;
+
+  // Type scale
+  --an-size-body:    1.0625rem;
+  --an-size-h1:      4rem;
+  --an-size-h2:      1.75rem;
+  --an-size-h3:      1.375rem;
+  --an-size-eyebrow: 0.8125rem;
+
+  // Metrics
+  --an-sidebar-w: 304px;
+  --an-header-h:  72px;
+  --an-measure:   720px;
+  --an-radius:    12px;
+  --an-radius-sm: 8px;
+  --an-radius-xs: 6px;
+
+  --an-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}

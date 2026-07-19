@@ -1,0 +1,55 @@
+# Demo-site configuration. Jekyll loads a theme's own _config.yml when the theme
+# is consumed, so NOTHING that is specific to this demo may live there — it would
+# leak into every site using the theme. Serve the demo with:
+#
+#   bundle exec jekyll serve --config _config.yml,_config.demo.yml
+
+title: Anodize
+tagline: A dark documentation theme for Jekyll
+description: >-
+  Anodize is a dark, green-accented Jekyll theme for documentation and guides:
+  a chapter rail, serif headings, mono metadata, and callouts that read well.
+
+# ---------------------------------------------------------------------------
+# Theme options
+# ---------------------------------------------------------------------------
+anodize:
+  # Sidebar section order. Each doc declares `section:` in its front matter.
+  sections:
+    - Train
+    - Develop
+
+  owner: Anodize
+  github: https://github.com/AdamEXu/jekyll-theme-anodize
+  # logo: /assets/img/logo.png
+  # favicon: /assets/img/favicon.png
+
+  # Set web_fonts: false to drop the Google Fonts request and fall back to
+  # system serif/sans/mono stacks.
+  web_fonts: true
+
+  banner:
+    id: demo
+    text: "Anodize is a theme demo — swap this banner in _config.yml"
+    url: /docs/drive/
+    dismissible: true
+
+  nav:
+    - title: Documentation
+      url: /docs/drive/
+    - title: API Reference
+      url: /api/
+    - title: Community
+      url: /community/
+
+  cta:
+    text: Get started
+    url: /docs/drive/
+
+  footer_links:
+    - title: GitHub
+      url: https://github.com/AdamEXu/jekyll-theme-anodize
+      icon: github
+      external: true
+    - title: Events
+      url: /events/

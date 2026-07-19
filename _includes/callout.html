@@ -1,0 +1,27 @@
+{%- comment -%}
+Callout box.
+
+  {% capture body %}
+  Markdown **body** goes here.
+  {% endcapture %}
+  {% include callout.html type="info" title="An empty task label trains nothing" body=body %}
+
+types: note (default) · info (green bar) · expect (outlined) · warn
+Use `label` instead of `title` for the mono uppercase eyebrow style.
+{%- endcomment -%}
+
+{%- assign type = include.type | default: "note" -%}
+<div class="an-callout an-callout--{{ type }}">
+  {%- if include.label %}
+  <span class="an-callout__label">{{ include.label }}</span>
+  {%- endif %}
+  {%- if include.title %}
+  <div class="an-callout__title">
+    {%- if type == "info" or type == "warn" %}
+    <span class="an-callout__icon" aria-hidden="true">i</span>
+    {%- endif %}
+    {{ include.title }}
+  </div>
+  {%- endif %}
+  {{ include.body | markdownify }}
+</div>

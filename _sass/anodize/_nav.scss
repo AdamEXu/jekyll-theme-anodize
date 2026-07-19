@@ -1,0 +1,154 @@
+// Anodize — sticky top navigation
+
+.an-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--an-header-h);
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 0 24px;
+  background: var(--an-bg-header);
+  border-bottom: 1px solid var(--an-line);
+}
+
+// Wordmark ------------------------------------------------------------------
+.an-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+  color: var(--an-head);
+
+  &:hover { text-decoration: none; }
+}
+
+.an-brand__mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: var(--an-radius-sm);
+  border: 1px solid var(--an-line);
+  background:
+    radial-gradient(circle at center, var(--an-accent-wash), transparent 70%),
+    var(--an-bg-elev);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.an-brand__grid {
+  // Fallback mark: a lit dot-matrix panel.
+  width: 22px;
+  height: 22px;
+  background-image: radial-gradient(var(--an-accent) 40%, transparent 41%);
+  background-size: 4px 4px;
+  opacity: 0.85;
+}
+
+.an-brand__name {
+  font-family: var(--an-wordmark);
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+// Primary links -------------------------------------------------------------
+.an-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.an-nav__link {
+  color: var(--an-dim);
+  font-size: 15px;
+  white-space: nowrap;
+  transition: color 0.15s var(--an-ease);
+
+  &:hover { color: var(--an-head); text-decoration: none; }
+  &.is-current { color: var(--an-head); }
+}
+
+.an-header__end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 0 0 auto;
+}
+
+.an-iconlink {
+  color: var(--an-dim);
+  display: inline-flex;
+
+  &:hover { color: var(--an-head); }
+}
+
+// Accent pill CTA -----------------------------------------------------------
+.an-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--an-accent);
+  color: var(--an-accent-ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s var(--an-ease), transform 0.15s var(--an-ease);
+
+  &:hover {
+    background: var(--an-accent-hi);
+    text-decoration: none;
+  }
+  &:active { transform: translateY(1px); }
+}
+
+// Mobile drawer toggle ------------------------------------------------------
+.an-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius-sm);
+  background: var(--an-bg-elev);
+  color: var(--an-head);
+  cursor: pointer;
+}
+
+@media (max-width: 1180px) {
+  .an-nav { display: none; }
+}
+
+@media (max-width: 1000px) {
+  .an-header { gap: 14px; padding: 0 16px; }
+  .an-burger { display: grid; }
+  .an-brand { min-width: 0; }
+  .an-brand__name {
+    font-size: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .an-header__end { gap: 12px; }
+  .an-cta { height: 38px; padding: 0 16px; font-size: 14px; }
+}
+
+// Below this the wordmark and the CTA can't both fit; the mark alone carries
+// the brand and the CTA keeps its label.
+@media (max-width: 560px) {
+  .an-brand__name { display: none; }
+  .an-header { gap: 10px; }
+}

@@ -1,0 +1,279 @@
+// Anodize — callouts, hero, logo wall, cards, pager
+
+// Callouts ------------------------------------------------------------------
+.an-callout {
+  padding: 22px 26px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius);
+  background: var(--an-bg-elev);
+  color: var(--an-body);
+  font-size: 16px;
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+  p { margin: 0; }
+  p + p { margin-top: 0.8em; }
+}
+
+.an-callout__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--an-body-font);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--an-head);
+  letter-spacing: 0;
+}
+
+.an-callout__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--an-accent-wash);
+  color: var(--an-accent);
+  font-family: var(--an-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+// Green-flagged variant: a left bar and a tinted field.
+.an-callout--info {
+  border-color: transparent;
+  border-left: 3px solid var(--an-accent);
+  border-radius: 0 var(--an-radius) var(--an-radius) 0;
+  background: var(--an-accent-bg);
+}
+
+// Fully outlined variant, used for "you should see" expectations.
+.an-callout--expect {
+  border-color: var(--an-accent);
+  background: var(--an-accent-bg);
+}
+
+.an-callout__label {
+  @extend %an-label;
+  display: block;
+  margin-bottom: 10px;
+  color: var(--an-accent);
+}
+
+.an-callout--warn {
+  border-left: 3px solid #e5c07b;
+  border-color: transparent;
+  border-radius: 0 var(--an-radius) var(--an-radius) 0;
+  background: #1a150a;
+
+  .an-callout__icon { background: #e5c07b1a; color: #e5c07b; }
+}
+
+// Hero ----------------------------------------------------------------------
+.an-hero { padding: 40px 0 8px; max-width: 900px; }
+
+.an-hero__title {
+  font-size: clamp(2.6rem, 6vw, var(--an-size-h1));
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+
+  em {
+    font-style: normal;
+    color: var(--an-accent);
+  }
+}
+
+.an-hero__lede {
+  margin: 22px 0 0;
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--an-dim);
+}
+
+.an-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.an-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 1px solid var(--an-line);
+  background: transparent;
+  color: var(--an-head);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s var(--an-ease), background 0.15s var(--an-ease);
+
+  &:hover {
+    border-color: var(--an-dim);
+    background: var(--an-bg-elev);
+    text-decoration: none;
+  }
+}
+
+.an-btn--accent {
+  background: var(--an-accent);
+  border-color: var(--an-accent);
+  color: var(--an-accent-ink);
+  font-weight: 600;
+
+  &:hover { background: var(--an-accent-hi); border-color: var(--an-accent-hi); }
+}
+
+.an-btn__glyph { font-family: var(--an-mono); opacity: 0.75; }
+
+// Section rule + eyebrow ----------------------------------------------------
+.an-section {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--an-line);
+}
+
+.an-eyebrow {
+  @extend %an-label;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+// Logo wall -----------------------------------------------------------------
+.an-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 26px 54px;
+  padding: 8px 0 12px;
+
+  img {
+    height: 34px;
+    width: auto;
+    opacity: 0.85;
+    filter: grayscale(1) brightness(1.6);
+    transition: opacity 0.2s var(--an-ease), filter 0.2s var(--an-ease);
+  }
+
+  a:hover img { opacity: 1; filter: none; }
+}
+
+// Card grid -----------------------------------------------------------------
+.an-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.an-card {
+  display: block;
+  padding: 20px 22px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius);
+  background: var(--an-bg-elev);
+  color: var(--an-body);
+  transition: border-color 0.15s var(--an-ease), background 0.15s var(--an-ease);
+
+  &:hover {
+    border-color: var(--an-accent-edge);
+    background: var(--an-bg-elev-2);
+    text-decoration: none;
+  }
+}
+
+.an-card__time {
+  font-size: 13px;
+  color: var(--an-mute);
+}
+
+.an-card__title {
+  margin: 6px 0 6px;
+  font-family: var(--an-body-font);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--an-head);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.an-card__body {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--an-dim);
+}
+
+// "In the docs" pointer -----------------------------------------------------
+.an-pointer {
+  padding: 24px 26px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius);
+  background: var(--an-bg-elev);
+
+  a {
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+// Next-chapter teaser -------------------------------------------------------
+.an-next {
+  margin-top: 64px;
+
+  p {
+    margin: 10px 0 0;
+    color: var(--an-mute);
+    font-size: 16px;
+  }
+}
+
+// Prev / next pager ---------------------------------------------------------
+.an-pager {
+  display: flex;
+  gap: 24px;
+  margin-top: 72px;
+  padding-top: 34px;
+  border-top: 1px solid var(--an-line);
+}
+
+.an-pager__slot {
+  flex: 1 1 0;
+  min-width: 0;
+
+  &--next { text-align: right; }
+}
+
+.an-pager__label {
+  @extend %an-label;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.an-pager__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--an-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--an-head);
+
+  &:hover { text-decoration: none; color: var(--an-accent); }
+}
+
+.an-pager__link--next { color: var(--an-accent); }
+
+@media (max-width: 600px) {
+  .an-hero__title { font-size: 2.4rem; }
+  .an-pager { flex-direction: column; gap: 32px; }
+  .an-pager__slot--next { text-align: left; }
+}

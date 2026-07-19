@@ -1,0 +1,20 @@
+---
+layout: default
+---
+
+<article class="an-doc">
+  {%- if page.title %}
+  <header class="an-doc__head">
+    <div class="an-doc__titles">
+      <h1 class="an-doc__title">{{ page.title }}</h1>
+      {%- if page.subtitle %}
+      <p class="an-doc__sub">{{ page.subtitle }}</p>
+      {%- endif %}
+    </div>
+  </header>
+  {%- endif %}
+
+  <div class="an-prose">
+    {{ content }}
+  </div>
+</article>

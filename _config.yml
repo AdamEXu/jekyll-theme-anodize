@@ -1,0 +1,40 @@
+# Theme defaults. These are inherited by every site that uses the theme, so keep
+# this file free of site identity, navigation, and demo content — put those in
+# your own site's _config.yml (see README) or, for this repo's demo,
+# _config.demo.yml.
+
+theme: jekyll-theme-anodize
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Chapters live in _docs and render with the `doc` layout.
+collections:
+  docs:
+    output: true
+    permalink: /docs/:path/
+
+defaults:
+  - scope: { path: "", type: "docs" }
+    values: { layout: doc }
+  - scope: { path: "" }
+    values: { layout: page }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block: { line_numbers: false }
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - "*.gemspec"
+  - vendor
+  - README.md

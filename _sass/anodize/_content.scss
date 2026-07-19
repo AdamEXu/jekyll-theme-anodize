@@ -1,0 +1,169 @@
+// Anodize — the prose column
+
+.an-doc { max-width: var(--an-measure); }
+
+// Page head -----------------------------------------------------------------
+.an-doc__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--an-line);
+  margin-bottom: 44px;
+}
+
+.an-doc__titles { flex: 1 1 auto; min-width: 0; }
+
+.an-doc__title {
+  font-size: 2.5rem;
+  letter-spacing: -0.018em;
+}
+
+.an-doc__sub {
+  margin: 8px 0 0;
+  font-size: 17px;
+  color: var(--an-dim);
+}
+
+.an-doc__meta {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius-sm);
+  background: var(--an-bg-elev);
+  font-family: var(--an-mono);
+  font-size: 12.5px;
+  color: var(--an-dim);
+  white-space: nowrap;
+}
+
+// Prose ---------------------------------------------------------------------
+.an-prose {
+  color: var(--an-body);
+
+  // Single spacing rule: every block gets top margin from its predecessor,
+  // headings override with a larger lead-in. Nothing sets its own bottom.
+  > * { margin: 0; }
+  > * + * { margin-top: 1.35em; }
+
+  h2 {
+    font-size: var(--an-size-h2);
+    &:not(:first-child) { margin-top: 2.4em; }
+  }
+
+  h3 {
+    font-size: var(--an-size-h3);
+    &:not(:first-child) { margin-top: 2em; }
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    &:not(:first-child) { margin-top: 1.8em; }
+  }
+
+  // Headings sit closer to the text they introduce than to what precedes them.
+  h2 + *, h3 + *, h4 + * { margin-top: 0.85em; }
+
+  strong { color: var(--an-head); font-weight: 600; }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--an-accent-edge);
+    text-decoration-thickness: 1px;
+
+    &:hover { text-decoration-color: var(--an-accent); }
+  }
+
+  // Note: these must not set `margin`, or they'd cancel the `> * + *` rule
+  // above — same specificity, declared later.
+  ul, ol { padding-left: 1.35em; }
+
+  li + li { margin-top: 0.5em; }
+
+  li > ul, li > ol { margin-top: 0.5em; }
+
+  li::marker { color: var(--an-mute); }
+
+  blockquote {
+    padding-left: 20px;
+    border-left: 2px solid var(--an-line);
+    color: var(--an-dim);
+    font-style: italic;
+  }
+
+  // Anchored headings get a quiet § on hover
+  .an-anchor {
+    margin-left: 0.4em;
+    color: var(--an-mute);
+    opacity: 0;
+    font-size: 0.7em;
+    text-decoration: none;
+  }
+
+  h2:hover .an-anchor,
+  h3:hover .an-anchor { opacity: 1; }
+
+  img {
+    display: block;
+    border-radius: var(--an-radius);
+    border: 1px solid var(--an-line);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--an-line);
+  }
+
+  th {
+    font-family: var(--an-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--an-mute);
+    font-weight: 500;
+  }
+
+  // Circled footnote references, as in the reference design
+  sup[role="doc-noteref"] a,
+  .footnote {
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    margin-left: 2px;
+    border: 1px solid var(--an-accent-edge);
+    border-radius: 50%;
+    font-family: var(--an-mono);
+    font-size: 9px;
+    line-height: 1;
+    color: var(--an-accent);
+    text-decoration: none;
+    vertical-align: 3px;
+
+    &:hover { background: var(--an-accent-wash); text-decoration: none; }
+  }
+}
+
+.footnotes {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--an-line);
+  font-size: 14.5px;
+  color: var(--an-dim);
+
+  ol { padding-left: 1.2em; }
+  li + li { margin-top: 0.5em; }
+}
+
+@media (max-width: 700px) {
+  .an-doc__head { flex-direction: column; gap: 14px; }
+  .an-doc__title { font-size: 2rem; }
+}

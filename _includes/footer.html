@@ -1,0 +1,21 @@
+<footer class="an-sitefoot">
+  <span class="an-brand__mark" aria-hidden="true" style="width:28px;height:28px;">
+    {%- if site.anodize.logo -%}
+      <img src="{{ site.anodize.logo | relative_url }}" alt="">
+    {%- else -%}
+      <span class="an-brand__grid" style="width:16px;height:16px;"></span>
+    {%- endif -%}
+  </span>
+  <span>&copy; {{ site.time | date: "%Y" }} {{ site.anodize.owner | default: site.title }}</span>
+
+  {%- if site.anodize.footer_links %}
+  <div class="an-sitefoot__links">
+    {%- for link in site.anodize.footer_links %}
+    <a href="{{ link.url | relative_url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>
+      {%- if link.icon == "github" %}{% include icon-github.html size="15" %}{% endif -%}
+      {{ link.title }}
+    </a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</footer>

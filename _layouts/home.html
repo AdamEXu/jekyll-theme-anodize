@@ -1,0 +1,71 @@
+---
+layout: default
+---
+
+<div class="an-home">
+  <section class="an-hero">
+    <h1 class="an-hero__title">
+      {%- if page.headline_accent -%}
+        {{ page.headline }} <em>{{ page.headline_accent }}</em>
+      {%- else -%}
+        {{ page.headline | default: page.title }}
+      {%- endif -%}
+    </h1>
+    {%- if page.lede %}
+    <p class="an-hero__lede">{{ page.lede }}</p>
+    {%- endif %}
+
+    {%- if page.actions %}
+    <div class="an-hero__actions">
+      {%- for action in page.actions %}
+      <a class="an-btn{% if action.accent %} an-btn--accent{% endif %}"
+         href="{{ action.url | relative_url }}"
+         {% if action.external %}target="_blank" rel="noopener"{% endif %}>
+        {%- if action.glyph %}<span class="an-btn__glyph">{{ action.glyph }}</span>{% endif -%}
+        {{ action.title }}
+      </a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+
+  {%- if page.logos %}
+  <section class="an-section">
+    <span class="an-eyebrow">{{ page.logos_label | default: "Powered by" }}</span>
+    <div class="an-logos">
+      {%- for logo in page.logos %}
+      {%- if logo.url %}<a href="{{ logo.url }}" target="_blank" rel="noopener">{% endif -%}
+      <img src="{{ logo.image | relative_url }}" alt="{{ logo.name }}" loading="lazy">
+      {%- if logo.url %}</a>{% endif -%}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- assign posts = site.posts | slice: 0, 3 -%}
+  {%- if page.show_announcements != false and posts.size > 0 %}
+  <section class="an-section">
+    <span class="an-eyebrow">
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M1 13L13 1M13 1H5M13 1v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Latest announcements
+    </span>
+    <div class="an-cards">
+      {%- for post in posts %}
+      <a class="an-card" href="{{ post.url | relative_url }}">
+        <span class="an-card__time">{{ post.date | date: "%b %-d, %Y" }}</span>
+        <h3 class="an-card__title">{{ post.title }}</h3>
+        <p class="an-card__body">{{ post.description | default: post.excerpt | strip_html | truncate: 110 }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if content != "" %}
+  <section class="an-section an-prose">
+    {{ content }}
+  </section>
+  {%- endif %}
+</div>

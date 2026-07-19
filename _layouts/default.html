@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+  {%- include head.html -%}
+</head>
+<body>
+  <a class="an-skip" href="#an-content">Skip to content</a>
+
+  {%- include topnav.html -%}
+
+  <div class="an-shell">
+    {%- unless page.sidebar == false -%}
+      {%- include sidebar.html -%}
+    {%- endunless -%}
+
+    <div class="an-main">
+      <main id="an-content" class="an-container{% if page.wide %} an-container--wide{% endif %}">
+        {{ content }}
+      </main>
+      {%- include footer.html -%}
+    </div>
+  </div>
+
+  <script src="{{ '/assets/js/anodize.js' | relative_url }}" defer></script>
+</body>
+</html>

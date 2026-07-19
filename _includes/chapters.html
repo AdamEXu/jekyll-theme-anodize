@@ -1,0 +1,30 @@
+{%- comment -%}
+Builds the ordered chapter model used by both the sidebar and the pager.
+
+Assigns (these persist in the caller's scope):
+  an_sections  — ordered list of section names
+  an_chapters  — flat, ordered list of every doc, in sidebar order
+
+Ordering: `anodize.sections` in _config.yml sets section order; within a
+section, docs sort by their `order` front matter. Docs whose section isn't
+listed are appended in the order they first appear.
+{%- endcomment -%}
+
+{%- assign an_docs = site.docs | where_exp: "d", "d.hidden != true" -%}
+{%- assign an_sections = site.anodize.sections -%}
+
+{%- unless an_sections -%}
+  {%- assign an_sections = "" | split: "" -%}
+  {%- for d in an_docs -%}
+    {%- assign s = d.section | default: "Docs" -%}
+    {%- unless an_sections contains s -%}
+      {%- assign an_sections = an_sections | push: s -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endunless -%}
+
+{%- assign an_chapters = "" | split: "" -%}
+{%- for s in an_sections -%}
+  {%- assign in_section = an_docs | where: "section", s | sort: "order" -%}
+  {%- assign an_chapters = an_chapters | concat: in_section -%}
+{%- endfor -%}

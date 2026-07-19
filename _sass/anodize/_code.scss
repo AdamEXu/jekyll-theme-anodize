@@ -1,0 +1,99 @@
+// Anodize — code chips, blocks, and syntax colors (One Dark)
+
+code, kbd, pre, samp {
+  font-family: var(--an-mono);
+  font-variant-ligatures: none;
+}
+
+// Inline chip
+.an-prose :not(pre) > code,
+.an-callout :not(pre) > code {
+  padding: 2px 6px;
+  border: 1px solid var(--an-chip-edge);
+  border-radius: var(--an-radius-xs);
+  background: var(--an-chip);
+  color: var(--an-code-fg);
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+
+// Block
+.an-prose pre,
+.highlight pre,
+figure.highlight {
+  padding: 22px 24px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius);
+  background: var(--an-bg-code);
+  color: var(--an-code-fg);
+  overflow-x: auto;
+  font-size: 14.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+figure.highlight {
+  padding: 0;
+
+  pre { border: 0; border-radius: 0; }
+}
+
+.an-prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
+}
+
+// Copy affordance
+.an-codewrap {
+  position: relative;
+
+  &:hover .an-copy { opacity: 1; }
+}
+
+.an-copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  opacity: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius-xs);
+  background: var(--an-bg-elev-2);
+  color: var(--an-dim);
+  font-family: var(--an-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: opacity 0.15s var(--an-ease), color 0.15s var(--an-ease);
+
+  &:hover { color: var(--an-head); }
+  &.is-done { color: var(--an-accent); border-color: var(--an-accent-edge); }
+}
+
+// Rouge tokens --------------------------------------------------------------
+.highlight {
+  .c, .cm, .c1, .cs { color: var(--an-tok-comment); font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .kv { color: var(--an-tok-keyword); }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr { color: var(--an-tok-string); }
+  .m, .mf, .mh, .mi, .mo, .il { color: var(--an-tok-number); }
+  .nf, .nb, .fm { color: var(--an-tok-call); }
+  .nv, .vc, .vg, .vi, .na, .nt { color: var(--an-tok-variable); }
+  .o, .ow, .p { color: var(--an-tok-operator); }
+  .nc, .nn { color: var(--an-tok-call); }
+  .err { color: var(--an-tok-variable); }
+  .gd { color: var(--an-tok-variable); }
+  .gi { color: var(--an-tok-string); }
+}
+
+// A bare shell command block reads better in accent-green, matching the
+// reference's `pixi run learn` treatment.
+.language-shell, .language-bash, .language-console, .language-sh {
+  .nb, .nv, .p, .o { color: var(--an-code-fg); }
+  .go { color: var(--an-dim); }
+}
+
+// Nested pre inside the JS-inserted copy wrapper keeps its own zero margin.
+.an-codewrap > pre { margin: 0; }
+.highlight { margin: 0; }

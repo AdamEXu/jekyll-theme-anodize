@@ -1,0 +1,61 @@
+{%- if site.anodize.banner and site.anodize.banner.text -%}
+<div class="an-banner" id="an-banner" data-banner-id="{{ site.anodize.banner.id | default: 'default' }}">
+  {%- if site.anodize.banner.url -%}
+    <a href="{{ site.anodize.banner.url | relative_url }}">{{ site.anodize.banner.text }}</a>
+  {%- else -%}
+    {{ site.anodize.banner.text }}
+  {%- endif -%}
+  {%- if site.anodize.banner.dismissible != false %}
+  <button class="an-banner__close" type="button" aria-label="Dismiss announcement">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </button>
+  {%- endif %}
+</div>
+{%- endif -%}
+
+<header class="an-header">
+  <button class="an-burger" type="button" id="an-burger" aria-label="Open chapter navigation" aria-expanded="false">
+    <svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true">
+      <path d="M0 1h17M0 6h17M0 11h17" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </button>
+
+  <a class="an-brand" href="{{ '/' | relative_url }}">
+    <span class="an-brand__mark">
+      {%- if site.anodize.logo -%}
+        <img src="{{ site.anodize.logo | relative_url }}" alt="">
+      {%- else -%}
+        <span class="an-brand__grid" aria-hidden="true"></span>
+      {%- endif -%}
+    </span>
+    <span class="an-brand__name">{{ site.title }}</span>
+  </a>
+
+  {%- if site.anodize.nav %}
+  <nav class="an-nav" aria-label="Primary">
+    {%- for item in site.anodize.nav %}
+    {%- assign href = item.url | relative_url -%}
+    <a class="an-nav__link{% if page.url contains item.url and item.url != '/' %} is-current{% endif %}"
+       href="{{ href }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+
+  <div class="an-header__end">
+    {%- if site.anodize.github %}
+    <a class="an-iconlink" href="{{ site.anodize.github }}" aria-label="GitHub repository" target="_blank" rel="noopener">
+      {%- include icon-github.html size="21" -%}
+    </a>
+    {%- endif %}
+    {%- if site.anodize.cta and site.anodize.cta.text %}
+    <a class="an-cta" href="{{ site.anodize.cta.url | relative_url }}">
+      {{ site.anodize.cta.text }}
+      <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true">
+        <path d="M0 5.5h13M9 1.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    {%- endif %}
+  </div>
+</header>

@@ -1,0 +1,95 @@
+// Anodize — page shell: banner, sticky header, sidebar rail, content column
+
+.an-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.an-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-left: 1px solid var(--an-line);
+  background: var(--an-bg);
+}
+
+.an-container {
+  padding: 56px 40px 96px;
+  max-width: calc(var(--an-measure) + 80px);
+}
+
+.an-container--wide { max-width: none; }
+
+// Announcement bar ----------------------------------------------------------
+.an-banner {
+  position: relative;
+  z-index: 40;
+  background: var(--an-accent);
+  color: var(--an-accent-ink);
+  text-align: center;
+  padding: 11px 48px;
+  font-size: 14.5px;
+  font-weight: 600;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &[hidden] { display: none; }
+}
+
+.an-banner__close {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.55;
+
+  &:hover { opacity: 1; background: rgba(0, 0, 0, 0.09); }
+}
+
+// Content-column footer -----------------------------------------------------
+.an-sitefoot {
+  border-top: 1px solid var(--an-line);
+  padding: 26px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--an-mono);
+  font-size: 12.5px;
+  color: var(--an-mute);
+}
+
+.an-sitefoot__links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+
+  a {
+    color: var(--an-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  a:hover { color: var(--an-head); text-decoration: none; }
+}
+
+@media (max-width: 1000px) {
+  .an-container { padding: 40px 24px 72px; }
+  .an-sitefoot { padding: 22px 24px; }
+  .an-main { border-left: 0; }
+}

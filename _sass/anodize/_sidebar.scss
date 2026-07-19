@@ -1,0 +1,134 @@
+// Anodize — chapter sidebar: a timeline rail with dots, grouped by section
+
+.an-side {
+  position: sticky;
+  top: var(--an-header-h);
+  align-self: flex-start;
+  flex: 0 0 var(--an-sidebar-w);
+  width: var(--an-sidebar-w);
+  height: calc(100vh - var(--an-header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 44px 20px 60px;
+  background: var(--an-bg-sidebar);
+
+  // Thin, self-effacing scrollbar
+  scrollbar-width: thin;
+  scrollbar-color: var(--an-line) transparent;
+
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-thumb {
+    background: var(--an-line);
+    border-radius: 999px;
+  }
+}
+
+.an-side__group + .an-side__group { margin-top: 44px; }
+
+.an-side__title {
+  @extend %an-label;
+  display: block;
+  padding: 0 12px 14px;
+}
+
+.an-side__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+
+  // The rail: one hairline the dots hang on.
+  &::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--an-line);
+  }
+}
+
+.an-side__item {
+  position: relative;
+  display: block;
+  padding: 11px 14px 11px 32px;
+  border-radius: var(--an-radius);
+  border: 1px solid transparent;
+  color: inherit;
+
+  &:hover {
+    background: var(--an-bg-elev);
+    text-decoration: none;
+  }
+
+  // The dot on the rail
+  &::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 19px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--an-bg-sidebar);
+    box-shadow: 0 0 0 1px var(--an-line) inset, 0 0 0 3px var(--an-bg-sidebar);
+    transition: background 0.15s var(--an-ease), box-shadow 0.15s var(--an-ease);
+  }
+
+  &.is-active {
+    background: var(--an-bg-rail);
+    border-color: var(--an-line);
+
+    &::before {
+      background: var(--an-accent);
+      box-shadow: 0 0 0 3px var(--an-bg-rail), 0 0 10px 1px var(--an-accent-wash);
+    }
+
+    .an-side__label { color: var(--an-head); }
+  }
+}
+
+.an-side__label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--an-body);
+}
+
+.an-side__sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--an-mono);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--an-mute);
+}
+
+// Mobile: the sidebar becomes an off-canvas drawer -------------------------
+.an-side__scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 1000px) {
+  .an-side {
+    position: fixed;
+    top: var(--an-header-h);
+    left: 0;
+    z-index: 25;
+    border-right: 1px solid var(--an-line);
+    transform: translateX(-100%);
+    transition: transform 0.22s var(--an-ease);
+  }
+
+  body.an-drawer-open {
+    .an-side { transform: none; }
+    .an-side__scrim { display: block; }
+    overflow: hidden;
+  }
+}

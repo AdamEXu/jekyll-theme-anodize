@@ -1,0 +1,28 @@
+{%- include chapters.html -%}
+
+<div class="an-side__scrim" id="an-scrim" hidden></div>
+
+<aside class="an-side" id="an-side">
+  <nav aria-label="Chapters">
+    {%- for section in an_sections %}
+    {%- assign items = an_chapters | where: "section", section %}
+    {%- if items.size > 0 %}
+    <div class="an-side__group">
+      <span class="an-side__title">{{ section }}</span>
+      <ul class="an-side__list">
+        {%- for doc in items %}
+        <li>
+          <a class="an-side__item{% if doc.url == page.url %} is-active{% endif %}"
+             href="{{ doc.url | relative_url }}"
+             {% if doc.url == page.url %}aria-current="page"{% endif %}>
+            <span class="an-side__label">{{ doc.title }}</span>
+            {%- if doc.subtitle %}<span class="an-side__sub">{{ doc.subtitle }}</span>{% endif %}
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </nav>
+</aside>
